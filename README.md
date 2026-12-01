@@ -1,0 +1,73 @@
+# Mühendislik portföyü
+
+Güneş enerjisi sistemleri, elektronik ve yazılım üzerine yaptığım çalışmaları burada topluyorum. PVsyst ve SAM ile çatı, arazi ve bataryalı GES seçeneklerini modelliyorum. Arduino çalışmalarımda ise bir sensör ölçümünün nasıl okunup bir karar kuralına dönüştürüldüğünü inceliyorum.
+
+Bu ilk sürümde **10 Arduino kaynak dosyasını ve 8 Tinkercad devre görselini** açıp inceleyebilirsin. Enerji modellerim, Python hesap araçlarım ve C# uygulamalarım da aşağıdaki dizinde kısa açıklamalarıyla yer alıyor.
+
+## Bir çalışmanın içinden · Ultrasonik park göstergesi
+
+HC-SR04 sensöründen gelen yankı süresini santimetreye çevirip sonucu üç LED ile gösteriyorum. Eskiz, 60 cm içindeki bir nesne için yeşil LED’i seçiyor. Nesne 30 cm’ye yaklaştığında sarıya, 10 cm’ye yaklaştığında kırmızıya geçiyor. Ölçüm alınamadığında veya mesafe 60 cm’yi geçtiğinde üç LED’i de söndürüyor.
+
+![Arduino Uno, HC-SR04 sensörü ve üç mesafe LED’inin Tinkercad bağlantı şeması](dosyalar/arduino/Ultrasonic_Park_Pilot_Prototype.png)
+
+[Arduino eskizini incele](dosyalar/arduino/Smart_LDR_Night_Light_System/Smart_LDR_Night_Light_System.ino) · [Devreyi tam boy aç](dosyalar/arduino/Ultrasonic_Park_Pilot_Prototype.png)
+
+## Proje dizini
+
+Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer satırlarda projenin kapsamı ve çalışma arşivimdeki dosya türleri bulunur. Aynı çalışmanın çizimi ve eskizi dizinde ayrı satırlar alabilir.
+
+| Çalışma | Kapsam ve materyal |
+| --- | --- |
+| Doğu–Batı GES karşılaştırması · PVsyst ve SAM | 110 kWp Doğu–Batı sisteminin iki yazılımdaki üretim sonuçlarının karşılaştırması. Proje, varyant, rapor ve hesap tablosu. |
+| Sakarya çatı GES ve yakın gölgeleme | Çatı yerleşimi ve yakın gölgeleme varyantları. Hava verileri ve panel eğimleri de değiştiğinden iki varyant arasındaki üretim farkı birden fazla etkene bağlı. |
+| Sakarya hibrit çatı GES ve batarya | PVsyst hibrit çatı modeli, batarya varyantı ve simülasyon raporu. |
+| Sakarya arazi GES | PVsyst arazi sistemi için yerleşim, simülasyon varyantı ve üretim raporu. |
+| Adapazarı GES · SAM | Adapazarı için şebekeye bağlı GES model dosyası. |
+| Adapazarı PV ve batarya · SAM | Bataryalı sistemin gölgeli ve gölgesiz SAM modelleri ile sonuç özeti. |
+| Sabit sistem ve tek eksenli tracker | SAM tracker modeli ve sabit sistemle karşılaştırma tablosu. İki tasarımın kurulu güçleri farklı. |
+| Gölgeleme ve bifacial panel · SAM | Çift yüzlü modüllerde gölgeleme senaryosu ve sonuç özeti. |
+| GES tasarımı ve ikinci sürümü | PVsyst tasarımının iki sürümü, simülasyon varyantları ve proje arşivleri. |
+| 5 kWh denemesi · PVsyst | PVsyst proje tanımı ve simülasyon varyantı. |
+| GES operasyon takibi | Tesis, üretim ve bakım kayıtları için Excel şablonu ve günlük takip sürümü. |
+| GES Atölyesi · Hard Mode | Saha senaryolarıyla pratik yapmak için çevrimdışı HTML uygulaması, web sürümü ve sunucu kaynakları. |
+| Python temel programlama alıştırmaları | Koşullar, döngüler, fonksiyonlar ve veri girişi üzerine 25 kaynak dosyası. İki alıştırmanın önceki sürümleri de arşivde. |
+| Akım hesabı · Python | Python hesaplama alıştırması (.py). |
+| Enerji hesabı · Python | Python hesaplama alıştırması (.py). |
+| Enerji raporu · Python | Python hesaplama alıştırması (.py). |
+| Enerji sistemleri alıştırması · Python | Python hesaplama alıştırması (.py). |
+| Gerekli akü kapasitesi · Python | Python hesaplama alıştırması (.py). |
+| GES hesaplayıcı · Python | Python hesaplama alıştırması (.py). |
+| Güç hesabı ve inverter seçimi · Python | Python hesaplama alıştırması (.py). |
+| Mini GES mühendislik aracı · Python | Python hesaplama alıştırması (.py). |
+| Panel üretim hesabı · Python | Python hesaplama alıştırması (.py). |
+| Piezo ile 440 Hz ritim · Arduino | [Eskiz](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) · [Aynı kodun ikinci kaydı](dosyalar/arduino/Piezo_440hz_Ritim_Bestesi_Ardunio/Piezo_440hz_Ritim_Bestesi_Ardunio.ino). D2'de 440 Hz ritim çalan aynı kod iki dosya adıyla kayıtlı. Bu eskizde buton okuma veya LED sürme komutu yok. |
+| Buzzer ritim denemesi · Arduino | [Eskiz](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino). D2 çıkışındaki altı ses ve bekleme süresini tekrarlayan ritim eskizi. |
+| Butonla LED kontrolü · Arduino | [Eskiz](dosyalar/arduino/Button_LED_Controller/Button_LED_Controller.ino). D2 dijital girişi dahili pull-up kullanıyor. Butona basılınca D13 çıkışındaki tek LED yanıyor. |
+| LED açma ve kapama · Arduino | [Eskiz](dosyalar/arduino/Ilk_Projem_Led_Acma_Kapama_Arduino/Ilk_Projem_Led_Acma_Kapama_Arduino.ino). D10 çıkışındaki LED bir saniye açık, bir saniye kapalı kalacak şekilde programlanmış. |
+| Işığa duyarlı LED · Arduino | [Eskiz](dosyalar/arduino/Pot_LED_Brightness/Pot_LED_Brightness.ino). A0 üzerindeki LDR sinyalini iki eşikle değerlendiriyor. D13 çıkışındaki LED'i açıp kapatıyor. |
+| D6 buzzer · 1 kHz · Arduino | [Eskiz](dosyalar/arduino/PotPy-Link/PotPy-Link.ino). PotPy-Link.ino D6 üzerinde bir saniyelik ses ve sessizlik üretiyor. Seri port kullanmıyor. |
+| Ultrasonik park mesafesi göstergesi · Arduino | [Eskiz](dosyalar/arduino/Smart_LDR_Night_Light_System/Smart_LDR_Night_Light_System.ino). HC-SR04 ölçümünü 10, 30 ve 60 cm eşikleriyle üç LED'e aktarıyor. Tinkercad park görselinde aynı kod bölümü okunuyor. |
+| Sıcaklık uyarısı · Arduino | [Eskiz](dosyalar/arduino/Smart_Temperature-Triggered_LED_Alert_System/Smart_Temperature-Triggered_LED_Alert_System.ino). D2 pinindeki DHT11 sıcaklığı 35 °C ve üzerine çıktığında kod D9 pinindeki LED'i yakıyor. |
+| Potansiyometre okuma · Arduino | [Eskiz](dosyalar/arduino/Ultrasonic_Park_Pilot/Ultrasonic_Park_Pilot.ino). A0 değerini 200 ms arayla 9600 baud üzerinden gönderiyor. Çıktı biçimi Python logger ile uyumlu. |
+| Seri veri logger · Arduino ve Python | Seri porttan gelen değerleri zaman damgasıyla CSV’ye kaydeden Python aracı. Yerel arşivde 36 veri satırlık bir örnek var. |
+| Butonla tek LED kontrolü · Tinkercad | [Devre görseli](dosyalar/arduino/Button_LED_Controller_Prototype.png) · [Eskiz](dosyalar/arduino/Button_LED_Controller/Button_LED_Controller.ino). Görselde tek LED, buton ve direnç var. D2 buton ve D13 LED bağlantıları eskizle uyumlu. |
+| Potansiyometre ve LED parlaklık devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Pot_LED_Brightness_Prototype.png). Görselde potansiyometre ve tek LED var. Benzer adlı eskiz LDR eşikleriyle çalışıyor. Görseldeki parlaklık denetimine ait kod eşleşmesi açık. |
+| Ultrasonik park devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Ultrasonic_Park_Pilot_Prototype.png) · [Eskiz](dosyalar/arduino/Smart_LDR_Night_Light_System/Smart_LDR_Night_Light_System.ino). HC-SR04 ve üç LED görünüyor. Ekrandaki pulseIn çağrısı, mesafe formülü ve üç eşik Smart_LDR_Night_Light_System.ino ile örtüşüyor. |
+| Buton, LED ve buzzer devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Arduino-Button-Led-Buzzer.png). Görselde buton, tek LED ve buzzer yer alıyor. Aynı adlı eskiz yalnızca D2 üzerinde ritim çalıyor. Tüm devreyi yöneten kod eşleşmesi açık. |
+| Tek buzzer kontrol devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Arduino-Buzzer-Control.png) · [Eskiz](dosyalar/arduino/PotPy-Link/PotPy-Link.ino). UNO üzerindeki D6 bağlantısı PotPy-Link.ino ile uyumlu. Arduino-Buzzer-Control.ino ise D2 kullanıyor. Görselden çalma ritmi belirlenemiyor. |
+| Buton ve üç LED devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Button_LED_Controller.png). Yeni çizimde bir buton, iki kırmızı ve bir yeşil LED var. Önceki prototip ile D13 eskizi tek LED kullanıyor. Üç LED'i yöneten kod eşleşmesi açık. |
+| Kayar LED · Tinkercad | [Devre görseli](dosyalar/arduino/Kayar_Led.png). Dört kırmızı LED ve sürgülü anahtar görünüyor. Klasörde bu devreyle eşleşen bir eskiz bulunmadı. |
+| Trafik ışığı · Tinkercad | [Devre görseli](dosyalar/arduino/Trafik_I%C5%9F%C4%B1%C4%9F%C4%B1.png). Kırmızı, sarı ve yeşil LED'li devre görseli. Klasörde ışıkların geçiş sırasını ve sürelerini belirleyen bir eskiz bulunmadı. |
+| Akıllı ev kontrol ekranı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Menü ve indirim hesabı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Okul ve salon seçimi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Sayı girişi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Resim galerisi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Lamba kontrolü · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Dört işlem · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| İndirimli ürün fiyatı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Sınav neti hesabı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Not ve devamsızlık girişi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Notion mühendislik proje ve görev kayıtları | Projeleri kaynak, doğrulama durumu ve sıradaki adımla ilişkilendirdiğim takip düzeni. |
+
+Fusion modellerim ile Tinkercad’deki diğer tasarımlarımı da portföye eklemek üzere hazırlıyorum.
