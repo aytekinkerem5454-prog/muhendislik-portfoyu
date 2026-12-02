@@ -42,7 +42,7 @@ Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer sat�
 | Gerekli akü kapasitesi · Python | Python hesaplama alıştırması (.py). |
 | GES hesaplayıcı · Python | Python hesaplama alıştırması (.py). |
 | Güç hesabı ve inverter seçimi · Python | Python hesaplama alıştırması (.py). |
-| Mini GES mühendislik aracı · Python | Python hesaplama alıştırması (.py). |
+| [Mini GES mühendislik aracı · Python](projects/python/mini-ges/README.md) | Özgün kaynak ve ayrı düzeltilmiş sürüm; varsayımlar ve sekiz otomatik kontrolün sonucu proje README’sinde. |
 | Panel üretim hesabı · Python | Python hesaplama alıştırması (.py). |
 | Piezo ile 440 Hz ritim · Arduino | [Eskiz](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) · [Aynı kodun ikinci kaydı](dosyalar/arduino/Piezo_440hz_Ritim_Bestesi_Ardunio/Piezo_440hz_Ritim_Bestesi_Ardunio.ino). D2'de 440 Hz ritim çalan aynı kod iki dosya adıyla kayıtlı. Bu eskizde buton okuma veya LED sürme komutu yok. |
 | Buzzer ritim denemesi · Arduino | [Eskiz](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino). D2 çıkışındaki altı ses ve bekleme süresini tekrarlayan ritim eskizi. |
