@@ -4,6 +4,10 @@ Güneş enerjisi sistemleri, elektronik ve yazılım üzerine yaptığım çalı
 
 Bu ilk sürümde **10 Arduino kaynak dosyasını ve 8 Tinkercad devre görselini** açıp inceleyebilirsin. Enerji modellerim, Python hesap araçlarım ve C# uygulamalarım da aşağıdaki dizinde kısa açıklamalarıyla yer alıyor.
 
+## Portföy yapısı ve yayın süreci
+
+Proje dizinindeki her satır bu depoda tüm kaynak dosyalarının bulunduğu anlamına gelmez. Yeni içerik eklerken önerilen yerleşim ve yayın öncesi inceleme adımları için [portföy rehberine](docs/portfolio/README.md), [dizin planına](docs/portfolio/PROJECT-STRUCTURE.md) ve [yayın kontrol listesine](docs/portfolio/PRE-PUBLICATION-CHECKLIST.md) bak.
+
 ## Bir çalışmanın içinden · Ultrasonik park göstergesi
 
 HC-SR04 sensöründen gelen yankı süresini santimetreye çevirip sonucu üç LED ile gösteriyorum. Eskiz, 60 cm içindeki bir nesne için yeşil LED’i seçiyor. Nesne 30 cm’ye yaklaştığında sarıya, 10 cm’ye yaklaştığında kırmızıya geçiyor. Ölçüm alınamadığında veya mesafe 60 cm’yi geçtiğinde üç LED’i de söndürüyor.
