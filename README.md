@@ -2,7 +2,18 @@
 
 Güneş enerjisi sistemleri, elektronik ve yazılım üzerine yaptığım çalışmaları burada topluyorum. PVsyst ve SAM ile çatı, arazi ve bataryalı GES seçeneklerini modelliyorum. Arduino çalışmalarımda ise bir sensör ölçümünün nasıl okunup bir karar kuralına dönüştürüldüğünü inceliyorum.
 
-Bu ilk sürümde **10 Arduino kaynak dosyasını ve 8 Tinkercad devre görselini** açıp inceleyebilirsin. Enerji modellerim, Python hesap araçlarım ve C# uygulamalarım da aşağıdaki dizinde kısa açıklamalarıyla yer alıyor.
+## Çalışmaları incele
+
+| Alan | Portföydeki kaynak |
+| --- | --- |
+| Arduino | [Mesafeye göre buzzer uyarısı](dosyalar/arduino/Buzzer_Sensor/README.md) · [Ritim eskizi](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino) · [440 Hz melodi](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) |
+| C# | [Altı Windows Forms uygulaması](projects/csharp-winforms/README.md) |
+| Fusion | [Altı tasarımın görsel galerisi](projects/cad/fusion360/README.md) · [Çift yüzlü panel, STEP](projects/cad/fusion360/cift-yuzlu-panel/Cift-Yuzlu-Panel.step) |
+| Python | [Mini GES mühendislik aracı](projects/python/mini-ges/README.md) |
+
+## Portföy yapısı ve yayın süreci
+
+Proje dizinindeki her satır bu depoda tüm kaynak dosyalarının bulunduğu anlamına gelmez. Yeni içerik eklerken önerilen yerleşim ve yayın öncesi inceleme adımları için [portföy rehberine](docs/portfolio/README.md), [dizin planına](docs/portfolio/PROJECT-STRUCTURE.md) ve [yayın kontrol listesine](docs/portfolio/PRE-PUBLICATION-CHECKLIST.md) bak.
 
 ## Bir çalışmanın içinden · Ultrasonik park göstergesi
 
@@ -38,7 +49,7 @@ Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer sat�
 | Gerekli akü kapasitesi · Python | Python hesaplama alıştırması (.py). |
 | GES hesaplayıcı · Python | Python hesaplama alıştırması (.py). |
 | Güç hesabı ve inverter seçimi · Python | Python hesaplama alıştırması (.py). |
-| Mini GES mühendislik aracı · Python | Python hesaplama alıştırması (.py). |
+| [Mini GES mühendislik aracı · Python](projects/python/mini-ges/README.md) | Özgün kaynak ve ayrı düzeltilmiş sürüm; varsayımlar ve sekiz otomatik kontrolün sonucu proje README’sinde. |
 | Panel üretim hesabı · Python | Python hesaplama alıştırması (.py). |
 | Piezo ile 440 Hz ritim · Arduino | [Eskiz](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) · [Aynı kodun ikinci kaydı](dosyalar/arduino/Piezo_440hz_Ritim_Bestesi_Ardunio/Piezo_440hz_Ritim_Bestesi_Ardunio.ino). D2'de 440 Hz ritim çalan aynı kod iki dosya adıyla kayıtlı. Bu eskizde buton okuma veya LED sürme komutu yok. |
 | Buzzer ritim denemesi · Arduino | [Eskiz](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino). D2 çıkışındaki altı ses ve bekleme süresini tekrarlayan ritim eskizi. |
@@ -70,4 +81,3 @@ Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer sat�
 | Not ve devamsızlık girişi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
 | Notion mühendislik proje ve görev kayıtları | Projeleri kaynak, doğrulama durumu ve sıradaki adımla ilişkilendirdiğim takip düzeni. |
 
-Fusion modellerim ile Tinkercad’deki diğer tasarımlarımı da portföye eklemek üzere hazırlıyorum.
