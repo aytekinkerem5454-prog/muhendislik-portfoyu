@@ -2,7 +2,14 @@
 
 Güneş enerjisi sistemleri, elektronik ve yazılım üzerine yaptığım çalışmaları burada topluyorum. PVsyst ve SAM ile çatı, arazi ve bataryalı GES seçeneklerini modelliyorum. Arduino çalışmalarımda ise bir sensör ölçümünün nasıl okunup bir karar kuralına dönüştürüldüğünü inceliyorum.
 
-Bu ilk sürümde **10 Arduino kaynak dosyasını ve 8 Tinkercad devre görselini** açıp inceleyebilirsin. Enerji modellerim, Python hesap araçlarım ve C# uygulamalarım da aşağıdaki dizinde kısa açıklamalarıyla yer alıyor.
+## Çalışmaları incele
+
+| Alan | Portföydeki kaynak |
+| --- | --- |
+| Arduino | [Mesafeye göre buzzer uyarısı](dosyalar/arduino/Buzzer_Sensor/README.md) · [Ritim eskizi](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino) · [440 Hz melodi](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) |
+| C# | [Altı Windows Forms uygulaması](projects/csharp-winforms/README.md) |
+| Fusion | [Altı tasarımın görsel galerisi](projects/cad/fusion360/README.md) · [Çift yüzlü panel, STEP](projects/cad/fusion360/cift-yuzlu-panel/Cift-Yuzlu-Panel.step) |
+| Python | [Mini GES mühendislik aracı](projects/python/mini-ges/README.md) |
 
 ## Portföy yapısı ve yayın süreci
 
@@ -74,4 +81,3 @@ Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer sat�
 | Not ve devamsızlık girişi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
 | Notion mühendislik proje ve görev kayıtları | Projeleri kaynak, doğrulama durumu ve sıradaki adımla ilişkilendirdiğim takip düzeni. |
 
-Fusion modellerim ile Tinkercad’deki diğer tasarımlarımı da portföye eklemek üzere hazırlıyorum.

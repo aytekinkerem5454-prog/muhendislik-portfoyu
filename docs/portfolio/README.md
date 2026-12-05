@@ -2,12 +2,9 @@
 
 Bu rehber, mevcut portföy kataloğunu anlaşılır tutmak ve yeni proje malzemelerini kontrollü biçimde eklemek için başlangıç noktasıdır.
 
-## Mevcut durum
+## Projeleri bulma
 
-- Depo şu anda public. Bu PR yalnızca dokümantasyon değişikliği içerir.
-- README’de anlatılan her çalışma için bütün özgün kaynak dosyalarının depoda olduğu varsayılmamalıdır.
-- Yerel proje dosyaları, kişisel veriler, ölçüm kayıtları, medya veya yazılım lisansları bu PR’a aktarılmamıştır.
-- Yeni proje aktarımı; dosya seçimi, gizlilik ve lisans incelemesi tamamlandıktan sonra ayrı bir değişiklik olarak ele alınmalıdır.
+[Ana dizinden](../../README.md) Arduino eskizlerine, Mini GES aracına, Windows Forms çözümlerine ve Fusion tasarımlarına ulaşabilirsin. Her çalışma sayfası, dosyaların nasıl açıldığını ve hangi kontrollerin yapıldığını belirtir.
 
 ## Rehberler
 

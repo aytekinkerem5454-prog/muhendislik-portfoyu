@@ -1,6 +1,6 @@
 # Önerilen portföy dizin planı
 
-Bu bir hedef yerleşim önerisidir; klasörler henüz proje kaynaklarıyla doldurulmamıştır. Geçiş sırasında özgün dosyaları yerinde koru, yinelenen kopyaları birleştirme ve her taşımayı ayrı PR’da gözden geçir.
+Arduino eskizleri ve devre görselleri mevcut bağlantıları korumak için `dosyalar/arduino/` altında tutulur. Mini GES, Windows Forms ve Fusion çalışmaları `projects/` altındadır. Diğer klasörler sonraki çalışmalar için öneridir.
 
 ```text
 docs/
@@ -20,10 +20,6 @@ projects/
       original/
       corrected/
       tests/
-  arduino-iot/
-    firmware/
-    circuits/
-    media/
   csharp-winforms/
   excel/
     ges-operations/
