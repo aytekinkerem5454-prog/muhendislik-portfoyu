@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 
-SOURCE = pathlib.Path(__file__).with_name("mini_ges_muhendislik_araci.corrected.py")
+SOURCE = pathlib.Path(__file__).resolve().parents[1] / "corrected" / "mini_ges_muhendislik_araci.py"
 SPEC = importlib.util.spec_from_file_location("mini_ges", SOURCE)
 mini_ges = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = mini_ges
