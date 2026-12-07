@@ -22,9 +22,6 @@ namespace At_Yarışı
         private void Form1_Load(object sender, EventArgs e)
         {
             lblBakiye.Text = "Bakiye: " + bakiye + " TL";
-            cmbAtSec.Items.Add("1. At (Şahbatur)");
-            cmbAtSec.Items.Add("2. At (Gülbatur)");
-            cmbAtSec.Items.Add("3. At (Rüzgar)");
             cmbAtSec.SelectedIndex = 0;
         }
 
