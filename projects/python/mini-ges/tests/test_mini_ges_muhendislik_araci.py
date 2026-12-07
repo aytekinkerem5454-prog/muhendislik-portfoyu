@@ -66,6 +66,16 @@ class MiniGesTests(unittest.TestCase):
         result = mini_ges.calculate(normal_design(mppt_max_short_circuit_current_a=20.0))
         self.assertFalse(result["short_circuit_current_within_limit"])
 
+    def test_voc_must_exceed_vmp(self):
+        for voc in (33.0, 34.0):
+            with self.subTest(voc=voc), self.assertRaisesRegex(ValueError, "Voc"):
+                mini_ges.calculate(normal_design(panel_voc_v=voc))
+
+    def test_isc_must_exceed_imp(self):
+        for isc in (11.7, 11.8):
+            with self.subTest(isc=isc), self.assertRaisesRegex(ValueError, "Isc"):
+                mini_ges.calculate(normal_design(panel_isc_a=isc))
+
     def test_zero_strings_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "pozitif tam sayı"):
             mini_ges.calculate(normal_design(parallel_strings_on_one_mppt=0))

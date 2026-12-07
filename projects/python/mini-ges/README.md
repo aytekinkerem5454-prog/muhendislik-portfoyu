@@ -14,7 +14,7 @@ Python 3 ile düzeltilmiş aracı çalıştır: python corrected/mini_ges_muhend
 
 Proje klasöründe (`projects/python/mini-ges`) kontrolleri çalıştır: `python -m unittest discover -s tests -v`.
 
-İnceleme sırasında Python 3.14.10 ile **8 test geçti**. Testler nominal hesap, soğuk Voc sınırı, MPPT gerilim penceresi, çalışma ve kısa devre akım sınırları, sıfır string, geçersiz güç faktörü ve tek faz akım hesabını kapsar.
+Test paketi **10 test** içerir. İki test, aynı STC koşullarındaki panel değerleri için Voc > Vmp ve Isc > Imp ilişkilerini ve eşitlik sınırını denetler. Testler nominal hesap, soğuk Voc sınırı, MPPT gerilim penceresi, çalışma ve kısa devre akım sınırları, sıfır string, geçersiz güç faktörü ve tek faz akım hesabını kapsar.
 
 ## Hesap varsayımları ve sınırlar
 

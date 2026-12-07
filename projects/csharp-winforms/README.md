@@ -11,6 +11,8 @@ Her satır bağımsız bir Visual Studio çözümüdür. Çalıştırmak için p
 | [At yarışı simülasyonu](At_Yarışı/At_Yarışı.sln) | Üç yarışçının rastgele ilerlemesini, lideri ve oyun içi bakiyeyi gösterir. |
 | [Beşin katları](Perf_Soru/Perf_Soru.sln) | Girilen iki tam sayı arasındaki beşin katlarını uç değerler dahil listeler. |
 
+Hareket ve yarış örneklerindeki üç at çizimi bu portföy için geometrik şekillerden üretildi ve form kaynaklarına gömüldü.
+
 **Derleme.** Altı çözüm, seçilen kaynaklardan MSBuild ile `Release | Any CPU` yapılandırmasında derlendi. `Perf_Soru` iki kullanılmayan alan için CS0169 uyarısı verdi. Form etkileşimleri bu kontrolde çalıştırılmadı.
 
 **Kaynakta görülen davranış.** Donanım örneğinde iki bağımsız `if` kullanıldığı için dış donanım seçildiğinde sınıflandırmayı “Hatalı Seçim” mesajı da izler. Listede seçim yapılmadan düğmeye basılması da kodda ele alınmamıştır.

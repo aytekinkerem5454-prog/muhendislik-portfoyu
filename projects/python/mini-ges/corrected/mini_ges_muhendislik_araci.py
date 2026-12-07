@@ -55,6 +55,10 @@ def calculate(design: Design) -> dict[str, float | bool | str]:
     for name, value in positive_fields.items():
         _positive(name, value)
 
+    if design.panel_voc_v <= design.panel_vmp_v:
+        raise ValueError("Panel Voc, Vmp değerinden büyük olmalıdır.")
+    if design.panel_isc_a <= design.panel_imp_a:
+        raise ValueError("Panel Isc, Imp değerinden büyük olmalıdır.")
     if design.panels_in_series <= 0 or design.parallel_strings_on_one_mppt <= 0:
         raise ValueError("Seri panel ve paralel string sayıları pozitif tam sayı olmalıdır.")
     if design.panels_in_series != int(design.panels_in_series):
