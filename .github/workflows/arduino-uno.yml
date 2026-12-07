@@ -1,0 +1,38 @@
+name: Arduino Uno build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'dosyalar/arduino/**'
+      - '.github/workflows/arduino-uno.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'dosyalar/arduino/**'
+      - '.github/workflows/arduino-uno.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  uno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db
+        with:
+          version: '1.6.0'
+      - name: Install Arduino AVR Boards
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.8
+      - name: Compile three Uno sketches
+        working-directory: dosyalar/arduino
+        run: |
+          for sketch in Buzzer_Sensor Arduino-Buzzer-Control Arduino-Button-Led-Buzzer; do
+            arduino-cli compile --fqbn arduino:avr:uno "$sketch" || exit 1
+          done
