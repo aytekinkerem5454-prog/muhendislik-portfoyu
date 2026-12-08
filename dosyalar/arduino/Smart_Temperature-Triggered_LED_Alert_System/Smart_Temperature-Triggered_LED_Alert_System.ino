@@ -7,6 +7,9 @@ DHT dht(DHTPIN, DHTTYPE);
 
 const int ledPin = 9;  // LED direnç üzerinden D9 pinine bağlı
 
+const unsigned long okumaAraligiMs = 2000;
+const unsigned long hataIsigiMs = 200;
+
 void setup() {
   Serial.begin(9600);
   Serial.println("DHT11 Sıcaklık Sensörü Aktif!");
@@ -22,6 +25,11 @@ void loop() {
   // Sensörden veri okunup okunmadığını kontrol et
   if (isnan(temperature)) {
     Serial.println("DHT11 sensöründen veri okunamadı, bağlantıları kontrol et!");
+    // Kısa yanıp sönme geçersiz ölçümü gösterir.
+    digitalWrite(ledPin, HIGH);
+    delay(hataIsigiMs);
+    digitalWrite(ledPin, LOW);
+    delay(okumaAraligiMs - hataIsigiMs);
     return;
   }
 
@@ -38,5 +46,5 @@ void loop() {
   }
 
   // DHT11 için ideal okuma aralığı (2 saniye)
-  delay(2000);
+  delay(okumaAraligiMs);
 }
