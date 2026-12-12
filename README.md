@@ -7,7 +7,7 @@ Güneş enerjisi sistemleri, elektronik ve yazılım üzerine yaptığım çalı
 | Alan | Portföydeki kaynak |
 | --- | --- |
 | Arduino | [Mesafeye göre buzzer uyarısı](dosyalar/arduino/Buzzer_Sensor/README.md) · [Ritim eskizi](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino) · [440 Hz melodi](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) |
-| C# | [13 Windows Forms uygulaması](projects/csharp-winforms/README.md) |
+| C# | [23 Windows Forms uygulaması](projects/csharp-winforms/README.md) · [İşlev testleri](projects/csharp-winforms/README.md#otomatik-testler) |
 | Fusion | [Altı tasarımın görsel galerisi](projects/cad/fusion360/README.md) · [Çift yüzlü panel, STEP](projects/cad/fusion360/cift-yuzlu-panel/Cift-Yuzlu-Panel.step) |
 | Python | [Mini GES mühendislik aracı](projects/python/mini-ges/README.md) |
 
@@ -71,15 +71,15 @@ Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer sat�
 | Buton ve üç LED devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Button_LED_Controller.png). Yeni çizimde bir buton, iki kırmızı ve bir yeşil LED var. Önceki prototip ile D13 eskizi tek LED kullanıyor. Üç LED'i yöneten kod eşleşmesi açık. |
 | Kayar LED · Tinkercad | [Devre görseli](dosyalar/arduino/Kayar_Led.png). Dört kırmızı LED ve sürgülü anahtar görünüyor. Klasörde bu devreyle eşleşen bir eskiz bulunmadı. |
 | Trafik ışığı · Tinkercad | [Devre görseli](dosyalar/arduino/Trafik_I%C5%9F%C4%B1%C4%9F%C4%B1.png). Kırmızı, sarı ve yeşil LED'li devre görseli. Klasörde ışıkların geçiş sırasını ve sürelerini belirleyen bir eskiz bulunmadı. |
-| Akıllı ev kontrol ekranı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Menü ve indirim hesabı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Okul ve salon seçimi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Sayı girişi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Resim galerisi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Lamba kontrolü · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Dört işlem · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| İndirimli ürün fiyatı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Sınav neti hesabı · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
-| Not ve devamsızlık girişi · C# WinForms | WinForms masaüstü uygulaması · C# form kodu ve proje dosyası. |
+| Akıllı ev kontrol ekranı · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Ak%C4%B1ll%C4%B1_Ev/Ak%C4%B1ll%C4%B1_Ev.sln) · Anahtar değişikliklerini kaydeder, iki cihazın durumunu raporlar ve geçmişi siler. |
+| Menü ve indirim hesabı · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/benim%20mekan/benim%20mekan.sln) · Dört menü grubundan yapılan seçimin normal, %50 ve %10 indirimli toplamını hesaplar. |
+| Okul ve salon seçimi · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/OkulNo_Salon_Secimi/OkulNo_Salon_Secimi.sln) · Pozitif okul numarasına göre iki örnek salondan birini seçer. Sınır değeri 7331’dir. |
+| Sayı girişi · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Proje_1/Proje_1.sln) · 0–9 tuşlarıyla son seçilen rakamı ekranda gösterir. |
+| Resim galerisi · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Proje_2_Resim-Galerisi/Proje_2_Resim-Galerisi.sln) · Dört seçenekle günün farklı saatlerini gösteren çizimler arasında geçiş yapar. |
+| Lamba kontrolü · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Proje_3_Lamba-Kontrol/Proje_3_Lamba-Kontrol.sln) · Salon, mutfak ve garaj için üç bağımsız durum göstergesini günceller. |
+| Dört işlem · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Proje_4_DortIslem/Proje_4_DortIslem.sln) · Dört işlem, kare alma ve son iki giriş için (a + b) × 4 + 5 işlemini yapar. |
+| İndirimli ürün fiyatı · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Proje_5_indirimli_urun/Proje_5_indirimli_urun.sln) · Ürün fiyatına %10, %25, %50 veya %75 indirim uygular. Sonucu kuruşa yuvarlar. |
+| Sınav neti hesabı · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/Proje_6-Net_Hesaplama/Proje_6-Net_Hesaplama.sln) · Türkçe ve matematik netlerini doğru sayısından yanlış sayısının üçte birini çıkararak hesaplar. |
+| Not ve devamsızlık girişi · C# WinForms | [Visual Studio çözümü](projects/csharp-winforms/soru/soru.sln) · %35, %45 ve %20 ağırlıklı notları, devamsızlığı ve disiplin seçimini değerlendirir. |
 | Notion mühendislik proje ve görev kayıtları | Projeleri kaynak, doğrulama durumu ve sıradaki adımla ilişkilendirdiğim takip düzeni. |
 

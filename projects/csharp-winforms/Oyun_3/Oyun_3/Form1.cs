@@ -44,6 +44,10 @@ namespace Oyun_3
         private void StartNewGame()
         {
             playerPos = new PointF(640, 360);
+            up = down = left = right = false;
+            screenShake = 0;
+            hoveredCard = -1;
+            currentCards.Clear();
             maxHp = 100; hp = 100; speed = 5.5f; fireRate = 22f; fireTimer = 0;
             bulletDamage = 25f; bulletSpeed = 14f; magnetRange = 110f;
             level = 1; xp = 0; nextXp = 50; score = 0; wave = 1;
@@ -59,8 +63,11 @@ namespace Oyun_3
                 UpdatePlayer();
                 UpdateWeapons();
                 UpdateEnemies();
-                UpdateBullets();
-                UpdateGems();
+                if (gameState == 1)
+                {
+                    UpdateBullets();
+                    UpdateGems();
+                }
             }
             UpdateVisuals();
             this.Invalidate();
@@ -83,7 +90,7 @@ namespace Oyun_3
             }
 
             trail.Add(playerPos);
-            if (trail.Count > (dashTimer > 0 ? 18 : 8)) trail.RemoveAt(0);
+            while (trail.Count > (dashTimer > 0 ? 18 : 8)) trail.RemoveAt(0);
         }
 
         private void UpdateWeapons()
@@ -197,7 +204,7 @@ namespace Oyun_3
                 {
                     xp += g.Value;
                     gems.RemoveAt(i);
-                    if (xp >= nextXp) TriggerLevelUp();
+                    if (xp >= nextXp) { TriggerLevelUp(); return; }
                 }
             }
         }
@@ -208,6 +215,7 @@ namespace Oyun_3
             level++;
             nextXp = (int)(nextXp * 1.35f);
             hp = Math.Min(maxHp, hp + 20);
+            hoveredCard = -1;
             GenerateCards();
             gameState = 2;
         }
@@ -312,7 +320,8 @@ namespace Oyun_3
                 foreach (var t in texts) using (Brush b = new SolidBrush(Color.FromArgb(Math.Max(0, t.Alpha), t.Color))) g.DrawString(t.Text, f, b, t.X - 10, t.Y);
 
             // Üst HUD Paneli
-            g.FillRectangle(new SolidBrush(Color.FromArgb(18, 18, 28)), 0, 0, 1280, 42);
+            using (var backdrop = new SolidBrush(Color.FromArgb(18, 18, 28)))
+                g.FillRectangle(backdrop, 0, 0, 1280, 42);
             g.FillRectangle(Brushes.DarkSlateGray, 15, 12, 220, 18);
             g.FillRectangle(Brushes.LimeGreen, 15, 12, 220 * (hp / maxHp), 18);
             g.FillRectangle(Brushes.DarkSlateGray, 255, 12, 260, 18);
@@ -329,7 +338,8 @@ namespace Oyun_3
             // Seviye Atlama Kart Seçim Ekranı
             if (gameState == 2)
             {
-                g.FillRectangle(new SolidBrush(Color.FromArgb(200, 5, 5, 12)), 0, 0, 1280, 720);
+                using (var backdrop = new SolidBrush(Color.FromArgb(200, 5, 5, 12)))
+                    g.FillRectangle(backdrop, 0, 0, 1280, 720);
                 DrawCenteredText(g, "SEVİYE ATLADIN! BİR GÜÇLENDİRME SEÇ", 26, Color.Gold, 110);
 
                 for (int i = 0; i < 3; i++)
@@ -346,7 +356,8 @@ namespace Oyun_3
                     using (Font tf = new Font("Segoe UI", 15, FontStyle.Bold))
                     using (Font df = new Font("Segoe UI", 11))
                     {
-                        g.DrawString(card.Title, tf, new SolidBrush(card.Color), r.X + 20, r.Y + 40);
+                        using (var titleBrush = new SolidBrush(card.Color))
+                            g.DrawString(card.Title, tf, titleBrush, r.X + 20, r.Y + 40);
                         g.DrawString(card.Desc, df, Brushes.White, new RectangleF(r.X + 20, r.Y + 110, r.Width - 40, 150));
                         g.DrawString("[SEÇMEK İÇİN TIKLA]", df, Brushes.Silver, r.X + 45, r.Y + 280);
                     }
@@ -354,7 +365,8 @@ namespace Oyun_3
             }
             else if (gameState == 3)
             {
-                g.FillRectangle(new SolidBrush(Color.FromArgb(210, 10, 0, 5)), 0, 0, 1280, 720);
+                using (var backdrop = new SolidBrush(Color.FromArgb(210, 10, 0, 5)))
+                    g.FillRectangle(backdrop, 0, 0, 1280, 720);
                 DrawCenteredText(g, "SİSTEM ÇÖKTÜ // OYUN BİTTİ", 38, Color.Crimson, 250);
                 DrawCenteredText(g, $"ULAŞILAN SEVİYE: {level}   |   TOPLAM SKOR: {score}", 18, Color.White, 330);
                 DrawCenteredText(g, "TEKRAR OYNAMAK İÇİN [ENTER] VEYA [R] TUŞUNA BAS", 16, Color.Cyan, 410);
@@ -404,9 +416,13 @@ namespace Oyun_3
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
             if (gameState == 0 && e.Button == MouseButtons.Left) StartNewGame();
-            else if (gameState == 2 && e.Button == MouseButtons.Left && hoveredCard != -1)
+            else if (gameState == 2 && e.Button == MouseButtons.Left)
             {
-                currentCards[hoveredCard].Apply();
+                int index = Array.FindIndex(cardRects, rect => rect.Contains(e.Location));
+                if (index < 0) return;
+                currentCards[index].Apply();
+                currentCards.Clear();
+                hoveredCard = -1;
                 gameState = 1;
             }
         }
@@ -420,4 +436,3 @@ namespace Oyun_3
     public class UpgradeCard { public string Title, Desc; public Color Color; public Action Apply; }
     static class Program { [STAThread] static void Main() { Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false); Application.Run(new Form1()); } }
 }
-

@@ -41,7 +41,7 @@ namespace _10._12._2026_Uygulama8
             string duzenliSoyad = textInfo.ToTitleCase(soyad.ToLower());
             string tamIsim = $"{duzenliAd} {duzenliSoyad}";
 
-            if (tumKisiler.Any(k => k.Equals(tamIsim, StringComparison.OrdinalIgnoreCase)))
+            if (tumKisiler.Any(k => k.Equals(tamIsim, StringComparison.CurrentCultureIgnoreCase)))
             {
                 MessageBox.Show("Bu kişi listede zaten mevcut!", "Tekrar Eden Kayıt", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtAd.SelectAll();
@@ -71,7 +71,7 @@ namespace _10._12._2026_Uygulama8
             else
             {
                 var filtrelenmisListe = tumKisiler
-                    .Where(kisi => kisi.IndexOf(aranan, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .Where(kisi => kisi.IndexOf(aranan, StringComparison.CurrentCultureIgnoreCase) >= 0)
                     .ToList();
 
                 ListeyiGuncelle(filtrelenmisListe);

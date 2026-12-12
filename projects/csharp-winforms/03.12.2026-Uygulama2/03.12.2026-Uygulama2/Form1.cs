@@ -16,17 +16,18 @@ namespace _03._12._2026_Uygulama2
         public Form1()
         {
             InitializeComponent();
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            string secim = comboBox1.SelectedItem.ToString();
+            string secim = comboBox1.SelectedItem as string;
 
             if (secim == "Klavye" || secim == "Mouse" || secim == "Scanner" || secim == "Yazıcı" || secim == "Hoparlör")
             {
                 MessageBox.Show("Dış Donanım Birimidir");
             }
-            if (secim =="Ekran Kartı" || secim =="Ses Kartı")
+            else if (secim == "Ekran Kartı" || secim =="Ses Kartı")
             {
                 MessageBox.Show("İç Donanım Birimidir");
             }

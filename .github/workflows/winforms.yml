@@ -1,0 +1,29 @@
+name: WinForms tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/csharp-winforms/**'
+      - '.github/workflows/winforms.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/csharp-winforms/**'
+      - '.github/workflows/winforms.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  winforms:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build Release and exercise WinForms events
+        shell: powershell
+        run: .\projects\csharp-winforms\tests\run.ps1
+
