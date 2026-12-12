@@ -30,9 +30,12 @@ namespace _10._12._2026_Uygulama7
                 return;
             }
 
-            if (double.TryParse(txtSayi.Text.Trim(), out double girilenSayi))
+            if (decimal.TryParse(txtSayi.Text.Trim(),
+                System.Globalization.NumberStyles.AllowLeadingSign | System.Globalization.NumberStyles.AllowDecimalPoint,
+                null, out decimal girilenSayi))
             {
                 lstSayilar.Items.Add(girilenSayi);
+                lblSonuc.Text = "—";
                 txtSayi.Clear();
                 txtSayi.Focus();
 
@@ -64,8 +67,17 @@ namespace _10._12._2026_Uygulama7
                 return;
             }
 
-            double toplam = lstSayilar.Items.Cast<object>().Sum(item => Convert.ToDouble(item));
-            lblSonuc.Text = $"{toplam:N2}".Replace(",00", "");
+            try
+            {
+                decimal toplam = lstSayilar.Items.Cast<decimal>().Sum();
+                lblSonuc.Text = toplam.ToString("G29");
+            }
+            catch (OverflowException)
+            {
+                lblSonuc.Text = "—";
+                MessageBox.Show("Toplam sayı aralığını aşıyor.");
+                return;
+            }
             lblSonuc.ForeColor = Color.FromArgb(0, 184, 148);
         }
 

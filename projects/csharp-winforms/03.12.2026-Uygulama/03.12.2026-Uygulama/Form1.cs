@@ -15,11 +15,13 @@ namespace _03._12._2026_Uygulama
         public Form1()
         {
             InitializeComponent();
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void comboBox1_SelectedValueChanged(object sender, EventArgs e)
         {
-            byte sinif=Convert.ToByte(comboBox1.Text);
+            int sinif;
+            if (!int.TryParse(comboBox1.SelectedItem as string, out sinif)) return;
             if (sinif >= 1 && sinif <5 )
             {
                 MessageBox.Show("İlkokul");

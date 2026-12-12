@@ -35,6 +35,8 @@ namespace Oyun_2
         private void ResetGame()
         {
             playerPos = new PointF(600, 380);
+            up = down = left = right = isShooting = false;
+            spawnTimer = shootCooldown = 0;
             playerHealth = 100; score = 0; bombs = 3; isGameOver = false; screenShake = 0;
             bullets = new List<Bullet>(); enemies = new List<Enemy>(); sparks = new List<Spark>(); waves = new List<BlastWave>();
             UpdateHUD();
@@ -45,7 +47,7 @@ namespace Oyun_2
         private void gameTimer_Tick(object sender, EventArgs e)
         {
             foreach (var s in stars) { s.Y += s.Speed; if (s.Y > this.Height) { s.Y = 45; s.X = rnd.Next(0, this.Width); } }
-            if (!isGameOver) { UpdatePlayer(); UpdateShooting(); SpawnEnemies(); UpdateEnemies(); UpdateBullets(); }
+            if (!isGameOver) { UpdatePlayer(); UpdateShooting(); SpawnEnemies(); UpdateEnemies(); if (!isGameOver) UpdateBullets(); }
             UpdateEffects();
             this.Invalidate();
         }
@@ -96,7 +98,7 @@ namespace Oyun_2
                 if (dist < en.Radius + 14)
                 {
                     playerHealth -= 20; screenShake = 12f; CreateExplosion(en.X, en.Y, en.Color, 18); enemies.RemoveAt(i); UpdateHUD();
-                    if (playerHealth <= 0) isGameOver = true;
+                    if (playerHealth <= 0) { isGameOver = true; return; }
                 }
             }
         }
@@ -199,4 +201,3 @@ namespace Oyun_2
     public class BlastWave { public float X, Y, Radius; public int Alpha; }
     static class Program { [STAThread] static void Main() { Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false); Application.Run(new Form1()); } }
 }
-
