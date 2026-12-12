@@ -30,9 +30,17 @@ jobs:
         run: |
           arduino-cli core update-index
           arduino-cli core install arduino:avr@1.8.8
-      - name: Compile three Uno sketches
+      - name: Compile Uno sketches
         working-directory: dosyalar/arduino
         run: |
-          for sketch in Buzzer_Sensor Arduino-Buzzer-Control Arduino-Button-Led-Buzzer; do
+          sketches=(
+            Buzzer_Sensor
+            Arduino-Buzzer-Control
+            Arduino-Button-Led-Buzzer
+            Smart_Level_Alarm
+            Smart_Night_Light
+          )
+          for sketch in "${sketches[@]}"; do
+            echo "Compiling $sketch"
             arduino-cli compile --fqbn arduino:avr:uno "$sketch" || exit 1
           done

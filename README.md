@@ -7,7 +7,7 @@ Güneş enerjisi sistemleri, elektronik ve yazılım üzerine yaptığım çalı
 | Alan | Portföydeki kaynak |
 | --- | --- |
 | Arduino | [Mesafeye göre buzzer uyarısı](dosyalar/arduino/Buzzer_Sensor/README.md) · [Ritim eskizi](dosyalar/arduino/Arduino-Buzzer-Control/Arduino-Buzzer-Control.ino) · [440 Hz melodi](dosyalar/arduino/Arduino-Button-Led-Buzzer/Arduino-Button-Led-Buzzer.ino) |
-| C# | [Altı Windows Forms uygulaması](projects/csharp-winforms/README.md) |
+| C# | [13 Windows Forms uygulaması](projects/csharp-winforms/README.md) |
 | Fusion | [Altı tasarımın görsel galerisi](projects/cad/fusion360/README.md) · [Çift yüzlü panel, STEP](projects/cad/fusion360/cift-yuzlu-panel/Cift-Yuzlu-Panel.step) |
 | Python | [Mini GES mühendislik aracı](projects/python/mini-ges/README.md) |
 
@@ -61,6 +61,8 @@ Bağlantılı satırlar bu depodaki kodu veya devre çizimini açar. Diğer sat�
 | Sıcaklık uyarısı · Arduino | [Eskiz](dosyalar/arduino/Smart_Temperature-Triggered_LED_Alert_System/Smart_Temperature-Triggered_LED_Alert_System.ino). D2 pinindeki DHT11 sıcaklığı 35 °C ve üzerine çıktığında kod D9 pinindeki LED'i yakıyor. |
 | Potansiyometre okuma · Arduino | [Eskiz](dosyalar/arduino/Ultrasonic_Park_Pilot/Ultrasonic_Park_Pilot.ino). A0 değerini 200 ms arayla 9600 baud üzerinden gönderiyor. Çıktı biçimi Python logger ile uyumlu. |
 | Seri veri logger · Arduino ve Python | Seri porttan gelen değerleri zaman damgasıyla CSV’ye kaydeden Python aracı. Yerel arşivde 36 veri satırlık bir örnek var. |
+| Smart Level Alarm · Arduino ve Tinkercad | [Kod](dosyalar/arduino/Smart_Level_Alarm/Smart_Level_Alarm.ino) · [Devre çizimi](dosyalar/arduino/Smart_Level_Alarm/devre.png). Potansiyometre üç uyarı düzeyi seçer. Kırmızı bölgede 1 kHz ses başlar. Değer 5 saniye boyunca 340’ın altında kalırsa kod RGB geçişini başlatır. Uno’da `tone()` D11 üzerindeki yeşil kanalın PWM çıkışını etkileyebilir. [Arduino belgesi](https://github.com/arduino/reference-en/blob/master/Language/Functions/Advanced%20IO/tone.adoc) |
+| Smart Night Light · Arduino ve Tinkercad | [Kod](dosyalar/arduino/Smart_Night_Light/Smart_Night_Light.ino) · [Devre çizimi](dosyalar/arduino/Smart_Night_Light/devre.png). Kart, LDR değerini A0 girişinden 100 ms arayla okur. Değer 500’ün altındayken D2’deki LED yanar, 500 ve üzerindeyken söner. |
 | Butonla tek LED kontrolü · Tinkercad | [Devre görseli](dosyalar/arduino/Button_LED_Controller_Prototype.png) · [Eskiz](dosyalar/arduino/Button_LED_Controller/Button_LED_Controller.ino). Görselde tek LED, buton ve direnç var. D2 buton ve D13 LED bağlantıları eskizle uyumlu. |
 | Potansiyometre ve LED parlaklık devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Pot_LED_Brightness_Prototype.png). Görselde potansiyometre ve tek LED var. Benzer adlı eskiz LDR eşikleriyle çalışıyor. Görseldeki parlaklık denetimine ait kod eşleşmesi açık. |
 | Ultrasonik park devresi · Tinkercad | [Devre görseli](dosyalar/arduino/Ultrasonic_Park_Pilot_Prototype.png) · [Eskiz](dosyalar/arduino/Smart_LDR_Night_Light_System/Smart_LDR_Night_Light_System.ino). HC-SR04 ve üç LED görünüyor. Ekrandaki pulseIn çağrısı, mesafe formülü ve üç eşik Smart_LDR_Night_Light_System.ino ile örtüşüyor. |
